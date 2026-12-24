@@ -8,24 +8,30 @@
 <meta name="theme-color" content="#B7B8FF" data-light="#B7B8FF" data-dark="#302D5C">
 <link rel="icon" type="image/png" href="/favicon-open.png">
 <script>
-/* The visitor's theme, before first paint. */
+/* The visitor's language and theme, before first paint. */
 (function (d) {
   var p = {};
   try { p = JSON.parse(localStorage.getItem('ashiya:v1') || '{}').prefs || {}; } catch (e) {}
+  d.classList.add('js');
+  var l = p.lang, h = { en: 'en', zh: 'zh-Hans', ja: 'ja' }, n = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; !h[l] && i < n.length; i++) l = String(n[i]).toLowerCase().split('-')[0];
+  if (!h[l]) l = 'en';
+  d.dataset.lang = l; d.lang = h[l];
   var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) { d.dataset.theme = 'dark'; var m = document.querySelector('meta[name="theme-color"]'); m.content = m.dataset.dark; }
 })(document.documentElement);
 </script>
-  <script type="module" crossorigin src="/assets/lost-JG1674mA.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/theme-DWBp_uap.js">
-  <link rel="stylesheet" crossorigin href="/assets/theme-DmoCUKyj.css">
+  <script type="module" crossorigin src="/assets/lost-B3WJIskx.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/theme-UbvgiDak.js">
+  <link rel="stylesheet" crossorigin href="/assets/theme-ynvNdyhE.css">
 </head>
 <body class="lost">
+<div class="voice" popover="manual" data-voice><svg class="voice__tail" viewBox="0 0 34 30" aria-hidden="true"><path d="M7 2C9 14 13 22 27 29C23 20 23 11 26 2"/><path class="gap" d="M8.4 .6H24.6"/></svg><span class="eyes"><svg class="live" data-live="neutral" data-name="voice" viewBox="894 330 336 118" aria-hidden="true" ><image data-poster href="/assets/poster-CHG4s0My.webp" width="1672" height="941"/></svg></span><p class="voice__text" aria-hidden="true"></p><div class="voice__answers" role="group" aria-label="Your answer" data-i18n="{&quot;aria-label&quot;:{&quot;en&quot;:&quot;Your answer&quot;,&quot;zh&quot;:&quot;你的回答&quot;,&quot;ja&quot;:&quot;あなたの答え&quot;}}" hidden></div></div><p class="sr" role="status" data-voice-status></p>
 <main class="lost__in">
-  <svg class="live lost__face" data-live="curious" data-name="lost" viewBox="820 220 480 384" role="img" aria-label="Ashiya raises one eyebrow under a question mark."><image data-poster href="/assets/poster-CHG4s0My.webp" width="1672" height="941"/></svg>
-  <h1>This page is somewhere in imagination.</h1>
-  <p>The address does not match anything here. Tap her nose if you like, then head back.</p>
-  <p><a class="line-link" href="/">Go to the homepage</a></p>
+  <svg class="live lost__face" data-live="curious" data-name="lost" viewBox="820 220 480 384" role="img" aria-label="Ashiya raises one eyebrow under a question mark." data-i18n="{&quot;aria-label&quot;:{&quot;en&quot;:&quot;Ashiya raises one eyebrow under a question mark.&quot;,&quot;zh&quot;:&quot;Ashiya 挑起一边眉毛，头上冒着问号。&quot;,&quot;ja&quot;:&quot;Ashiyaが片方の眉を上げ、頭の上にはてなが浮かんでいる。&quot;}}"><image data-poster href="/assets/poster-CHG4s0My.webp" width="1672" height="941"/></svg>
+  <h1><span data-l="en" lang="en">This page is somewhere in imagination.</span><span data-l="zh" lang="zh-Hans">这一页还在想象里。</span><span data-l="ja" lang="ja">このページは、まだ想像の中。</span></h1>
+  <p><span data-l="en" lang="en">The address does not match anything here. Tap her nose if you like, then head back.</span><span data-l="zh" lang="zh-Hans">这个地址没有对应的内容。想的话可以点点她的鼻子，再回主页。</span><span data-l="ja" lang="ja">このアドレスに合うページはありません。よかったら鼻をちょんとしてから、戻ってください。</span></p>
+  <p><a class="line-link" href="/"><span data-l="en" lang="en">Go to the homepage</span><span data-l="zh" lang="zh-Hans">回到主页</span><span data-l="ja" lang="ja">ホームへ戻る</span></a></p>
 </main>
 </body>
 </html>
