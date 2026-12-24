@@ -1,1 +1,0 @@
-import{r,t}from"./theme-rFKzq_uI.js";var n=[`curious`,`surprised`,`puffed`,`teary`,`wink`,`happy`],e=0;t(),r().then(r=>{let t=r.get(`lost`);t.svg.addEventListener(`click`,()=>t.mood(n[e=(e+1)%n.length]))});
